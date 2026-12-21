@@ -118,13 +118,13 @@ export default function Insights({
     done = c.resolved + c.closed,
     total = c.open + c.progress + done;
   const slices = [
-    { name: "Open", value: c.open, fill: "#5481dc" },
-    { name: "In progress", value: c.progress, fill: "#e6a436" },
-    { name: "Resolved", value: c.resolved, fill: "#119b87" },
-    { name: "Closed", value: c.closed, fill: "#afbcd1" },
+    { name: "Open", value: c.open, fill: "#7863cf" },
+    { name: "In progress", value: c.progress, fill: "#e3a44a" },
+    { name: "Resolved", value: c.resolved, fill: "#159b89" },
+    { name: "Closed", value: c.closed, fill: "#aeb1c7" },
   ];
   const stats = [
-    ["Open tickets", c.open, Ticket, "bg-blue-50 text-blue-700"],
+    ["Open tickets", c.open, Ticket, "bg-violet-50 text-violet-700"],
     ["In progress", c.progress, TimerReset, "bg-amber-50 text-amber-700"],
     ["Overdue", c.overdue, Clock3, "bg-rose-50 text-rose-700"],
     [
@@ -165,18 +165,18 @@ export default function Insights({
         )}
       </PageTitle>
       <div className="grid grid-cols-2 xl:grid-cols-4 gap-3 sm:gap-5 mb-5">
-        {stats.map(([title, value, Icon, style]) => (
+        {stats.map(([title, value, Icon, style], index) => (
           <section
-            className="panel flex gap-2 justify-between items-start p-4 sm:p-5"
+            className={"panel stat-card" + (index === 0 ? " featured" : "")}
             key={title}
           >
-            <div>
-              <div className="text-slate-500 font-medium">{title}</div>
-              <div className="text-3xl font-bold mt-2">{value}</div>
+            <div className="flex items-center justify-between gap-2">
+              <div className="stat-label">{title}</div>
+              <div className={"stat-icon " + (index === 0 ? "" : style)}>
+                <Icon size={19} />
+              </div>
             </div>
-            <div className={"rounded-xl p-2.5 " + style}>
-              <Icon size={20} />
-            </div>
+            <div className="stat-value">{value}</div>
           </section>
         ))}
       </div>
@@ -184,7 +184,7 @@ export default function Insights({
         <ReportTables />
       ) : (
         <>
-          <div className="grid xl:grid-cols-[1.65fr_1fr] gap-5 mb-5">
+          <div className="grid lg:grid-cols-[minmax(0,1.55fr)_minmax(0,1fr)] gap-5 mb-5">
             <section className="panel p-5 min-w-0">
               <div className="flex flex-wrap gap-2 justify-between items-center">
                 <h2>Ticket activity</h2>
@@ -194,22 +194,22 @@ export default function Insights({
               </div>
               <div className="flex gap-4 text-xs text-slate-500 my-4">
                 <span>
-                  <i style={{ background: "#119b87" }} />
+                  <i style={{ background: "#7863cf" }} />
                   Created
                 </span>
                 <span>
-                  <i style={{ background: "#5481dc" }} />
+                  <i style={{ background: "#159b89" }} />
                   Resolved
                 </span>
               </div>
-              <div className="h-[205px]">
+              <div className="h-[250px]">
                 <ResponsiveContainer width="100%" height="100%">
                   <AreaChart
                     data={data.trend}
                     margin={{ left: -24, top: 8, right: 12 }}
                   >
                     <defs>
-                      {["#119b87", "#5481dc"].map((color, i) => (
+                      {["#7863cf", "#159b89"].map((color, i) => (
                         <linearGradient
                           key={color}
                           id={"shade" + i}
@@ -234,7 +234,7 @@ export default function Insights({
                     <CartesianGrid
                       vertical={false}
                       strokeDasharray="4 4"
-                      stroke="#e4eaf0"
+                      stroke="#eeebf4"
                     />
                     <XAxis
                       dataKey="date"
@@ -256,9 +256,10 @@ export default function Insights({
                       <Area
                         key={key}
                         type="monotone"
+                        isAnimationActive={false}
                         strokeWidth={2.5}
                         dataKey={key}
-                        stroke={i ? "#5481dc" : "#119b87"}
+                        stroke={i ? "#159b89" : "#7863cf"}
                         fill={"url(#shade" + i + ")"}
                       />
                     ))}
@@ -275,6 +276,7 @@ export default function Insights({
                       <Pie
                         data={slices}
                         dataKey="value"
+                        isAnimationActive={false}
                         innerRadius={60}
                         outerRadius={81}
                         paddingAngle={2}

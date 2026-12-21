@@ -90,14 +90,16 @@ export function Knowledge({ staff }: { staff: boolean }) {
           {shown.map((a) => (
             <button
               key={a.id}
-              className="panel text-left p-6 space-y-4 hover:border-teal-500"
+              className="panel knowledge-card"
               onClick={() => {
                 save.reset();
                 select(a);
               }}
             >
-              <div className="flex justify-between">
-                <BookOpen className="text-primary" />
+              <div className="flex justify-between items-center gap-2">
+                <span className="knowledge-symbol">
+                  <BookOpen size={20} />
+                </span>
                 <Badge value={a.state} />
               </div>
               <h2>{a.title}</h2>

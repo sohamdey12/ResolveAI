@@ -73,7 +73,7 @@ export function TicketList({
             </a>
           </div>
         ) : (
-          <div className="p-4 grid gap-2 sm:grid-cols-2 xl:flex">
+          <div className="p-4 grid gap-3 sm:grid-cols-2 xl:flex border-b border-[#efedf4]">
             <div className="relative flex-1">
               <Search
                 size={16}
@@ -140,7 +140,7 @@ export function TicketList({
             <Empty>No tickets found.</Empty>
           ) : (
             <div className="overflow-auto">
-              <table>
+              <table className="ticket-table">
                 <thead>
                   <tr>
                     <th>Ticket</th>
@@ -159,7 +159,7 @@ export function TicketList({
                     >
                       <td>
                         <a
-                          className="font-semibold hover:text-teal-700"
+                          className="font-semibold hover:text-primary"
                           href={"#tickets/" + t.id}
                         >
                           <span className="text-slate-400 mr-3">#{t.id}</span>
@@ -373,14 +373,10 @@ export function TicketDetail({ id, user }: { id: string; user: Person }) {
             )}
             {!action && <ErrorBox error={save.error} />}
             {events.map((e) => (
-              <div
-                key={e.id}
-                className="flex gap-3 border-t py-4 first:mt-4 mt-2"
-              >
-                <MessageSquare
-                  size={17}
-                  className="text-teal-700 mt-0.5 shrink-0"
-                />
+              <div key={e.id} className="event-entry">
+                <span className="event-symbol">
+                  <MessageSquare size={16} />
+                </span>
                 <div>
                   <b>{e.actor}</b> · {label(e.kind)}{" "}
                   <span className="text-xs text-slate-500 ml-2">
@@ -394,7 +390,14 @@ export function TicketDetail({ id, user }: { id: string; user: Person }) {
         </div>
         <section className="panel p-5 space-y-4">
           <h2>Ticket details</h2>
-          <div className="rounded-lg p-3 bg-slate-50">
+          <div
+            className={
+              "rounded-xl p-4 border " +
+              (t.overdue
+                ? "border-red-200 bg-red-50"
+                : "border-violet-100 bg-violet-50")
+            }
+          >
             <div className="flex gap-2 items-center mb-1">
               <Clock3 size={16} />
               {t.overdue

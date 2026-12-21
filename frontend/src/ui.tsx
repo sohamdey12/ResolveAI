@@ -29,8 +29,10 @@ export function ErrorBox({ error }: { error: Error | null }) {
 }
 export function Empty({ children }: { children: ReactNode }) {
   return (
-    <div className="p-10 grid justify-items-center gap-3 text-slate-500">
-      <Inbox />
+    <div className="p-10 grid justify-items-center gap-3 text-slate-500 text-center">
+      <span className="grid place-items-center size-12 rounded-2xl bg-violet-50 text-primary">
+        <Inbox size={22} />
+      </span>
       {children}
     </div>
   );
@@ -48,10 +50,10 @@ export function PageTitle({
   children?: ReactNode;
 }) {
   return (
-    <div className="flex items-center justify-between gap-4 flex-wrap mb-6">
+    <div className="flex items-center justify-between gap-4 flex-wrap mb-7">
       <div>
         <h1>{title}</h1>
-        {desc && <p className="mt-1 text-slate-500">{desc}</p>}
+        {desc && <p className="mt-2 text-slate-500 leading-relaxed">{desc}</p>}
       </div>
       {children}
     </div>

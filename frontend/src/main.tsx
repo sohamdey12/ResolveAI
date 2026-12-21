@@ -13,7 +13,8 @@ import {
   Timer,
   Menu,
   Plus,
-  Layers,
+  Headphones,
+  Activity,
   ChevronRight,
   LockKeyhole,
   X,
@@ -26,11 +27,13 @@ import "./styles.css";
 const Insights = lazy(() => import("./Insights"));
 function Brand() {
   return (
-    <div className="flex gap-2.5 items-center text-[22px] tracking-tight font-bold">
-      <div className="grid place-items-center size-9 rounded-xl bg-teal-300 text-teal-950">
-        <Layers size={23} strokeWidth={2.5} />
-      </div>
-      ResolveAI
+    <div className="brand">
+      <span className="brand-mark" aria-hidden="true">
+        <Headphones size={23} strokeWidth={2.35} />
+      </span>
+      <span>
+        Resolve<span className="brand-accent">AI</span>
+      </span>
     </div>
   );
 }
@@ -38,16 +41,43 @@ function Login() {
   const [error, setError] = useState<Error | null>(null),
     [busy, setBusy] = useState(false);
   return (
-    <div className="login min-h-dvh grid place-items-center p-5">
-      <div className="w-full max-w-[410px]">
-        <div className="text-white mb-8 flex justify-center">
-          <Brand />
-        </div>
-        <div className="bg-white rounded-2xl shadow-xl p-7 sm:p-9">
-          <h1>Welcome back</h1>
-          <p className="text-slate-500 mt-2 mb-7">
-            Sign in to your IT service desk.
+    <div className="login">
+      <section className="login-story" aria-label="About ResolveAI">
+        <Brand />
+        <div className="login-story-content">
+          <div className="signal-art" aria-hidden="true">
+            <span className="signal-ring ring-one" />
+            <span className="signal-ring ring-two" />
+            <span className="signal-ring ring-three" />
+            <span className="signal-center">
+              <Activity size={63} strokeWidth={1.5} />
+            </span>
+            <span className="signal-node node-one" />
+            <span className="signal-node node-two" />
+          </div>
+          <h2>
+            Better support.
+            <br />
+            Less friction.
+          </h2>
+          <p>
+            Report issues, track resolutions and find helpful knowledge in one
+            service desk.
           </p>
+        </div>
+        <div className="login-story-footer">
+          <LockKeyhole size={15} /> Authorized employees and support staff
+        </div>
+      </section>
+      <section className="login-form-side">
+        <div className="login-form-wrap">
+          <div className="lg:hidden mb-10">
+            <Brand />
+          </div>
+          <div className="login-form-heading">
+            <h1>Welcome back</h1>
+            <p>Sign in to your IT service desk.</p>
+          </div>
           <form
             onSubmit={async (e) => {
               e.preventDefault();
@@ -92,17 +122,16 @@ function Login() {
               />
             </label>
             <ErrorBox error={error} />
-            <Button disabled={busy}>
+            <Button disabled={busy} className="login-submit">
               {busy ? "Signing in…" : "Sign in"}
               <ChevronRight />
             </Button>
           </form>
+          <div className="login-security">
+            <LockKeyhole size={14} /> Use your organization-issued credentials.
+          </div>
         </div>
-        <div className="flex justify-center items-center gap-2 text-slate-300 text-xs mt-6">
-          <LockKeyhole size={14} />
-          Authorized employees and support staff
-        </div>
-      </div>
+      </section>
     </div>
   );
 }
@@ -140,114 +169,110 @@ function Shell({ user }: { user: Person }) {
     location.reload();
   };
   return (
-    <div>
-      {open && (
-        <button
-          className="fixed inset-0 z-20 bg-slate-900/35 lg:hidden"
-          aria-label="Dismiss navigation"
-          onClick={() => setOpen(false)}
-        />
-      )}
-      <aside className={open ? "flex" : "hidden lg:flex"}>
-        <div className="flex justify-between px-3 items-center">
-          <Brand />
-          <button
-            className="lg:hidden"
-            aria-label="Close navigation"
-            onClick={() => setOpen(false)}
-          >
-            <X />
-          </button>
+    <div
+      className="workspace-shell"
+      onKeyDown={(event) => {
+        if (event.key === "Escape" && open) setOpen(false);
+      }}
+    >
+      <header className="workspace-header">
+        <div className="workspace-top">
+          <div className="flex items-center gap-3 min-w-0">
+            <Button
+              variant="ghost"
+              size="icon"
+              className="lg:hidden shrink-0"
+              aria-label="Menu"
+              aria-expanded={open}
+              aria-controls="workspace-navigation"
+              onClick={() => setOpen(!open)}
+            >
+              {open ? <X /> : <Menu />}
+            </Button>
+            <a
+              href="#dashboard"
+              className="brand-home"
+              onClick={() => setOpen(false)}
+              aria-label="ResolveAI home"
+            >
+              <Brand />
+            </a>
+            <span className="workspace-divider hidden sm:block" />
+            <span className="hidden sm:inline text-sm text-slate-500">
+              Service desk
+            </span>
+          </div>
+          <div className="workspace-actions">
+            <div className="workspace-account hidden md:flex">
+              <span className="avatar">{initials(user.name)}</span>
+              <div className="min-w-0">
+                <div className="font-semibold truncate">{user.name}</div>
+                <div className="text-xs text-slate-500">{label(user.role)}</div>
+              </div>
+            </div>
+            <Button
+              onClick={() => go("tickets/new")}
+              className="new-ticket-action"
+            >
+              <Plus /> New ticket
+            </Button>
+          </div>
         </div>
-        <nav className="mt-10 space-y-1">
-          {links.map(
-            ([path, name, Icon, allowed], i) =>
-              allowed && (
-                <div key={path}>
-                  {(i === 0 || i === (admin ? 4 : staff ? 5 : 7)) && (
-                    <div className="nav-label">
-                      {i === 0
-                        ? "Workspace"
-                        : admin
-                          ? "Administration"
-                          : "Settings"}
-                    </div>
-                  )}
+        <nav
+          id="workspace-navigation"
+          aria-label="Workspace"
+          className={"work-nav" + (open ? " is-open" : "")}
+        >
+          <div className="work-nav-inner">
+            {links.map(
+              ([path, name, Icon, allowed]) =>
+                allowed && (
                   <a
+                    key={path}
                     href={"#" + path}
                     onClick={() => setOpen(false)}
                     aria-current={active[0] === path ? "page" : undefined}
                   >
-                    <Icon size={18} />
-                    {name}
+                    <Icon size={17} strokeWidth={1.9} /> {name}
                   </a>
-                </div>
-              ),
-          )}
-        </nav>
-        <div className="mt-auto pt-6">
-          <div className="border-t border-white/10 pt-5 px-2 flex gap-2 items-center">
-            <a
-              className="flex gap-2 items-center min-w-0 flex-1"
-              href="#profile"
-            >
-              <span className="avatar">{initials(user.name)}</span>
-              <div className="min-w-0">
-                <div className="font-semibold truncate">{user.name}</div>
-                <div className="text-xs text-slate-400">{label(user.role)}</div>
-              </div>
-            </a>
-            <button aria-label="Sign out" title="Sign out" onClick={logout}>
-              <LogOut size={17} />
-            </button>
-          </div>
-        </div>
-      </aside>
-      <div className="lg:ml-[236px]">
-        <header className="bg-white border-b flex items-center justify-between px-5 sm:px-9 h-[70px]">
-          <div className="flex gap-3 items-center text-slate-500">
-            <button
-              className="lg:hidden"
-              aria-label="Menu"
-              onClick={() => setOpen(true)}
-            >
-              <Menu />
-            </button>
-            <span className="hidden sm:inline">Service desk</span>
-            <ChevronRight size={14} className="hidden sm:block" />
-            <b className="text-slate-800">{active[1]}</b>
-          </div>
-          <Button onClick={() => go("tickets/new")}>
-            <Plus />
-            New ticket
-          </Button>
-        </header>
-        <main className="max-w-[1460px] mx-auto p-5 sm:p-8 xl:p-10" key={hash}>
-          <Suspense fallback={<Loading />}>
-            {active[0] === "tickets" ? (
-              id === "new" ? (
-                <NewTicket />
-              ) : id ? (
-                <TicketDetail id={id} user={user} />
-              ) : (
-                <TicketList staff={staff} />
-              )
-            ) : active[0] === "knowledge" ? (
-              <Knowledge staff={staff} />
-            ) : active[0] === "users" ? (
-              <People user={user} />
-            ) : active[0] === "sla" ? (
-              <Policies admin={admin} />
-            ) : active[0] === "audit" ? (
-              <HistoryPage />
-            ) : active[0] === "profile" ? (
-              <Profile user={user} />
-            ) : (
-              <Insights reports={active[0] === "reports"} user={user} />
+                ),
             )}
-          </Suspense>
-        </main>
-      </div>
+            <button
+              className="signout-action"
+              aria-label="Sign out"
+              title="Sign out"
+              onClick={logout}
+            >
+              <LogOut size={17} /> <span>Sign out</span>
+            </button>
+          </div>
+        </nav>
+      </header>
+      <main className="workspace-main" key={hash}>
+        <Suspense fallback={<Loading />}>
+          {active[0] === "tickets" ? (
+            id === "new" ? (
+              <NewTicket />
+            ) : id ? (
+              <TicketDetail id={id} user={user} />
+            ) : (
+              <TicketList staff={staff} />
+            )
+          ) : active[0] === "knowledge" ? (
+            <Knowledge staff={staff} />
+          ) : active[0] === "users" ? (
+            <People user={user} />
+          ) : active[0] === "sla" ? (
+            <Policies admin={admin} />
+          ) : active[0] === "audit" ? (
+            <HistoryPage />
+          ) : active[0] === "profile" ? (
+            <Profile user={user} />
+          ) : (
+            <Insights reports={active[0] === "reports"} user={user} />
+          )}
+        </Suspense>
+      </main>
     </div>
   );
 }
