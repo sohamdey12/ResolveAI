@@ -1,0 +1,138 @@
+@import "tailwindcss";
+@theme {
+  --color-primary: #087d70;
+  --font-sans: Inter, "Segoe UI", system-ui, sans-serif;
+}
+@layer base {
+  * {
+    @apply border-slate-200;
+  }
+  body {
+    @apply bg-[#f5f7fa] text-[#192940] text-sm antialiased;
+  }
+  button,
+  a,
+  select {
+    cursor: pointer;
+  }
+  h1 {
+    @apply font-bold tracking-tight text-[26px] leading-tight sm:text-[29px];
+  }
+  h2 {
+    @apply text-[17px] font-semibold tracking-tight;
+  }
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible,
+  select:focus-visible {
+    @apply outline-2 outline-teal-600 outline-offset-2;
+  }
+  form {
+    @apply grid gap-4;
+  }
+  label {
+    @apply grid gap-2 text-[13px] font-semibold;
+  }
+  input,
+  textarea,
+  select {
+    @apply bg-white border border-slate-300 rounded-lg px-3 py-2 font-normal text-sm w-full min-w-0 disabled:bg-slate-100;
+  }
+  input,
+  select {
+    @apply h-10;
+  }
+  textarea {
+    @apply min-h-24 resize-y;
+  }
+  table {
+    @apply text-left text-[13px] w-full whitespace-nowrap;
+  }
+  th {
+    @apply bg-slate-50 text-slate-500 py-3 px-5 text-xs font-semibold;
+  }
+  td {
+    @apply px-5 py-4 border-t max-w-[440px] truncate;
+  }
+  i {
+    @apply inline-block size-2 rounded-full mr-2;
+  }
+  aside {
+    @apply fixed inset-y-0 left-0 z-30 w-[236px] bg-[#14253c] text-white flex-col px-4 py-7 overflow-auto;
+  }
+  nav a {
+    @apply flex items-center gap-3 text-[#c1ccdc] py-3 px-3 rounded-lg font-medium hover:bg-white/5;
+  }
+  nav a[aria-current] {
+    @apply bg-[#1b474e] text-teal-200;
+  }
+}
+@layer components {
+  .login {
+    background:
+      radial-gradient(ellipse at 70% 110%, #105557, transparent 60%),
+      radial-gradient(ellipse at 0% 0%, #254366, transparent 55%), #112138;
+  }
+  .nav-label {
+    @apply uppercase tracking-[.13em] text-slate-400 font-semibold text-[10px] px-3 pb-3 mt-8;
+  }
+  .avatar {
+    @apply bg-teal-100 text-teal-900 rounded-full grid place-items-center size-9 text-xs font-bold shrink-0;
+  }
+  .panel {
+    @apply rounded-xl border bg-white shadow-[0_2px_4px_rgba(24,40,64,.025)] min-w-0;
+  }
+  .panel-title {
+    @apply flex justify-between items-center gap-2 px-5 py-4;
+  }
+  .link {
+    @apply inline-flex items-center gap-1 font-semibold text-primary text-[13px] hover:underline;
+  }
+  .check {
+    @apply flex items-center gap-1.5 px-1 whitespace-nowrap font-medium;
+  }
+  .check input {
+    @apply size-4 accent-teal-700;
+  }
+  .badge {
+    @apply inline-flex gap-1.5 items-center bg-slate-100 rounded-md px-2 py-1 text-xs text-slate-600 font-semibold whitespace-nowrap;
+  }
+  .OPEN {
+    @apply bg-blue-50 text-blue-700;
+  }
+  .IN_PROGRESS,
+  .DRAFT {
+    @apply bg-amber-50 text-amber-800;
+  }
+  .ACTIVE,
+  .RESOLVED,
+  .PUBLISHED {
+    @apply text-teal-800 bg-teal-50;
+  }
+  .DISABLED,
+  .CRITICAL {
+    @apply text-red-700 bg-red-50;
+  }
+  .HIGH {
+    @apply text-orange-800 bg-orange-50;
+  }
+  .MEDIUM {
+    @apply bg-violet-50 text-violet-700;
+  }
+  .LOW {
+    @apply bg-slate-100 text-slate-600;
+  }
+  :is(.HIGH, .MEDIUM, .LOW, .CRITICAL)::before {
+    content: "";
+    @apply rounded-full size-1.5 bg-current;
+  }
+  .prose-text {
+    @apply leading-6 text-slate-600 whitespace-pre-wrap wrap-anywhere;
+  }
+}
+h1,
+h2,
+p {
+  overflow-wrap: anywhere;
+}

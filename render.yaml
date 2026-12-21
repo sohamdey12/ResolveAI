@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: resolveai-desk-soham
+    runtime: docker
+    plan: free
+    region: ohio
+    healthCheckPath: /ready
+    autoDeployTrigger: "off"
+    envVars:
+      - key: NEON_URL
+        sync: false
+      - key: ADMIN_EMAIL
+        value: admin@resolve.example
+      - key: ADMIN_PASSWORD
+        generateValue: true
+      - key: AI_ENABLED
+        value: "false"
+      - key: COOKIE_SECURE
+        value: "true"
