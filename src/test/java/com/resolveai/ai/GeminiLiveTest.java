@@ -24,7 +24,8 @@ class GeminiLiveTest {
                 "Office Wi-Fi outage",
                 "Everyone at fictional Northstar Labs lost all wireless network access this"
                     + " morning.");
-    assertNotNull(suggestion.team());
+    assertEquals("NETWORK", suggestion.category().name());
+    assertEquals(TicketAdvice.Team.NETWORK, suggestion.team());
     assertFalse(suggestion.summary().isBlank());
     System.out.println(
         "Live classification: "
@@ -33,6 +34,18 @@ class GeminiLiveTest {
             + suggestion.priority()
             + " / "
             + suggestion.team());
+  }
+
+  @Test
+  void hardwareRouting() {
+    var result =
+        new TicketAdvice(model, null, null)
+            .classify(
+                "Broken laptop screen",
+                "One Northstar Labs laptop has a cracked LCD panel. The external monitor works.");
+    assertEquals("HARDWARE", result.category().name());
+    assertEquals(TicketAdvice.Team.WORKPLACE, result.team());
+    assertNotEquals("CRITICAL", result.priority().name());
   }
 
   @Test

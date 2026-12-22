@@ -29,6 +29,10 @@ test("assistant requires demo consent and rejects instruction overrides", async 
   await page.getByRole("checkbox").check();
   await ask.click();
   await expect(page.getByRole("alert")).toContainText("fictional IT details");
+  await page.getByRole("button", { name: "Semantic search" }).click();
+  await expect(page.getByRole("checkbox")).not.toBeChecked();
+  await expect(page.getByLabel("Your question")).toHaveValue("");
+  await page.getByRole("button", { name: "Troubleshoot" }).click();
   await page.setViewportSize({ width: 390, height: 844 });
   expect(
     await page.evaluate(() => document.documentElement.scrollWidth),

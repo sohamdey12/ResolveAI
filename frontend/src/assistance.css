@@ -13,10 +13,18 @@
     @apply text-primary bg-white shadow-sm;
   }
   .ai-welcome {
-    @apply flex flex-col justify-center items-center text-center gap-4 min-h-56 sm:min-h-72;
+    @apply flex flex-col justify-center items-center text-center gap-3 py-4 sm:py-7;
   }
   .ai-example {
-    @apply flex gap-2 items-center text-primary px-3 py-2 text-[13px] border border-violet-200 rounded-lg hover:bg-violet-50;
+    @apply flex gap-2 items-center text-primary px-3 py-2 text-[13px] border border-violet-200 rounded-lg hover:bg-violet-50 text-left;
+  }
+  @media (max-width: 560px) {
+    .ai-tabs button {
+      @apply flex-col text-xs whitespace-normal px-1 gap-1;
+    }
+    .ai-check + button {
+      @apply w-full;
+    }
   }
   .ai-logo {
     @apply grid place-items-center text-primary rounded-2xl bg-violet-100 size-14;

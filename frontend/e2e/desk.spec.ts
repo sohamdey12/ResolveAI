@@ -28,6 +28,20 @@ for (const [login, role] of [
     await page.getByRole("button", { name: "Sign in" }).click();
     await expect(page.getByText("Recent tickets")).toBeVisible();
     await expect(page.getByText(role, { exact: true })).toBeVisible();
+    if (login === "employee" && process.env.DEMO_SCREENSHOTS === "true") {
+      await expect(page.locator("tbody tr").first()).toBeVisible();
+      await page.screenshot({
+        path: "../.work/desk.png",
+        animations: "disabled",
+      });
+      await page.getByRole("link", { name: "AI assistant" }).click();
+      await expect(page.getByLabel("Your question")).toBeVisible();
+      await page.screenshot({
+        path: "../.work/assistant.png",
+        animations: "disabled",
+      });
+      await page.getByRole("link", { name: "Dashboard" }).click();
+    }
     await expect(page.getByRole("link", { name: "Users" })).toHaveCount(
       login === "admin" ? 1 : 0,
     );

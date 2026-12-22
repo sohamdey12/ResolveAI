@@ -93,6 +93,21 @@ class DeskIntegrationTest {
   }
 
   @Test
+  void disabledAccountLosesAccessOnTheNextRequest() throws Exception {
+    String login = "support@resolve.example";
+    var staff = new Client().login(login);
+    staff.send("GET", "users", null, 403);
+    staff.send("DELETE", "ai/history", null, 403);
+    try {
+      db.update("update accounts set active=false where email=?", login);
+      staff.send("GET", "ai/history", null, 401);
+    } finally {
+      db.update("update accounts set active=true where email=?", login);
+    }
+    staff.send("GET", "me", null, 401);
+  }
+
+  @Test
   void sessionCsrfAndScopes() throws Exception {
     Client anonymous = new Client();
     anonymous.send("GET", "me", null, 401);

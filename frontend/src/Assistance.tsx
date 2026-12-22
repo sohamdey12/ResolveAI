@@ -207,7 +207,9 @@ export function Assistant({ initial = "ask" }: { initial?: Mode }) {
               disabled={result.isPending}
               aria-pressed={key === mode}
               onClick={() => {
+                if (mode === key) return;
                 select(key);
+                confirm(false);
                 set("");
                 result.reset();
               }}
@@ -296,7 +298,9 @@ export function Assistant({ initial = "ask" }: { initial?: Mode }) {
                   <h2>
                     {mode === "ask"
                       ? "What can we help you solve?"
-                      : selected[1]}
+                      : mode === "lookup"
+                        ? "Which request would you like to check?"
+                        : "What are you looking for?"}
                   </h2>
                   <button
                     className="ai-example"
@@ -308,6 +312,7 @@ export function Assistant({ initial = "ask" }: { initial?: Mode }) {
               )}
             <ErrorBox error={result.error || clear.error || history.error} />
             <form
+              className="space-y-3"
               onSubmit={(e) => {
                 e.preventDefault();
                 if (demo && question.trim() && !result.isPending)

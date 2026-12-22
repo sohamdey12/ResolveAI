@@ -101,12 +101,25 @@ class Provisioning implements ApplicationRunner {
       "NETWORK",
       "ACCESS"
     };
-    String[] fixes = {
-      "Reconnected to the correct gateway and verified connectivity.",
-      "Restored approved group membership and verified access.",
-      "Replaced the faulty cable and tested the device.",
-      "Repaired the application installation and checked the latest version."
-    };
+    var fixes =
+        java.util.Map.of(
+            "Laptop battery drains quickly",
+                "Replaced the worn battery and checked runtime on a full charge.",
+            "Calendar invite sync delayed",
+                "Refreshed the calendar subscription and verified a new invitation.",
+            "Guest Wi-Fi unavailable on floor 3",
+                "Restored the guest network on the floor 3 access point and tested connectivity.",
+            "New hire needs finance access",
+                "Added the approved finance group and verified read access.",
+            "Docking station not charging",
+                "Replaced the dock power adapter and verified laptop charging.",
+            "Mail search stuck indexing",
+                "Rebuilt the local mail index and confirmed recent messages appear.",
+            "Cannot print shipping labels", "Cleared a stalled print job and printed a test label.",
+            "Video client update fails",
+                "Repaired the video client and verified the updated version.",
+            "Network latency in west office",
+                "Replaced a faulty uplink cable and verified normal latency.");
     for (int i = 0; i < titles.length; i++) {
       String status =
           i % 5 == 0 ? "OPEN" : i % 5 == 1 ? "IN_PROGRESS" : i % 5 == 2 ? "RESOLVED" : "CLOSED";
@@ -145,9 +158,7 @@ class Provisioning implements ApplicationRunner {
                 + " values(?,?,'RESOLVED',?,?)",
             id,
             tech,
-            fixes[
-                java.util.List.of("NETWORK", "ACCESS", "HARDWARE", "SOFTWARE")
-                    .indexOf(categories[i])],
+            java.util.Objects.requireNonNull(fixes.get(titles[i])),
             java.sql.Timestamp.from(end));
     }
     audit.record(null, "Loaded demo data", "Northstar Labs");

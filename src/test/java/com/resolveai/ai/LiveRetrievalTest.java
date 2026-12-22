@@ -51,9 +51,30 @@ class LiveRetrievalTest {
         admin, new SourceReview.Approval(SourceReview.Kind.ARTICLE, article, 0L, null, true));
     retrieval.indexNext();
     assertEquals(1, review.list(admin).getFirst().ready());
+    long unrelated =
+        db.queryForObject(
+            """
+            insert into articles(title,body,category,state,author_id,updated_at)
+            values ('Printer setup','Load the label roll and calibrate the paper sensor.','HARDWARE','PUBLISHED',?,now()) returning id
+            """,
+            Long.class,
+            admin.id);
+    review.approve(
+        admin, new SourceReview.Approval(SourceReview.Kind.ARTICLE, unrelated, 0L, null, true));
+    retrieval.indexNext();
+    assertEquals(
+        unrelated,
+        retrieval
+            .search(employee, "How do I load labels into a printer?", null)
+            .getFirst()
+            .articleId());
+    assertEquals(
+        article,
+        retrieval.search(employee, "Reconnect to Northstar VPN", null).getFirst().articleId());
     var turn =
         assistant.ask(employee, "Which VPN gateway should I select to reconnect at Northstar?");
     assertFalse(turn.citations().isEmpty());
+    assertTrue(turn.answer().contains("Northstar Blue"));
     assertEquals(article, turn.citations().getFirst().articleId());
     assertEquals(1, memory.recent(employee).size());
     long resolved = ticket(admin, true), open = ticket(admin, false);

@@ -36,6 +36,7 @@ class AiIntegrationTest {
   @Autowired TicketAdvice advice;
   @Autowired TicketLookups tools;
   @Autowired Conversations memory;
+  @Autowired Troubleshooting assistant;
   @MockitoBean Gemini model;
   Account admin, employee, tech;
   long article;
@@ -117,6 +118,19 @@ class AiIntegrationTest {
     assertTrue(retrieval.search(tech, "laptop", id).isEmpty());
     db.update("update tickets set status='IN_PROGRESS',resolved_at=null where id=?", id);
     assertTrue(retrieval.search(tech, "laptop", null).isEmpty());
+  }
+
+  @Test
+  void unrelatedPassagesCannotGroundAnAnswer() {
+    approval.approve(tech, articleApproval());
+    retrieval.indexNext();
+    float[] unrelated = new float[768];
+    unrelated[1] = 1;
+    when(model.embed(anyString())).thenReturn(unrelated);
+    assertTrue(
+        assistant.ask(employee, "How do I replace a printer cartridge?").citations().isEmpty());
+    verify(model, never()).json(anyString(), anyString());
+    assertTrue(memory.recent(employee).isEmpty());
   }
 
   @Test

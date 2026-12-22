@@ -2,6 +2,10 @@
 
 A same-origin IT service desk built with Java 21, Spring Boot 4.2.1, Spring AI 2.1.1, PostgreSQL/pgvector and React. [Open ResolveAI](https://resolveai-desk-soham.onrender.com/).
 
+Employees submit requests and track deadlines. Engineers investigate, assign and resolve incidents. Administrators manage policies and audit the work. Gemini suggests routing and troubleshooting steps. People decide which changes to apply.
+
+![Employee dashboard with fictional Northstar Labs tickets](docs/dashboard.png)
+
 ## Run locally
 
 1. Install Docker Desktop. Copy `.env.example` to `.env`. Set a random alphanumeric database password, an administrator email and a unique administrator password (12–72 ASCII characters).
@@ -12,12 +16,18 @@ For UI development run `npm ci` and `npm run dev` under `frontend` with Compose 
 
 ## Optional Gemini features
 
+![Troubleshooting, ticket lookup and semantic search](docs/assistant.png)
+
 Use only fictional demo information. Set `GEMINI_API_KEY` in the ignored local file or in the Render service environment and set `AI_ENABLED=true`. Use an unbilled project eligible for [Google’s free tier](https://ai.google.dev/gemini-api/docs/pricing). Missing keys and `AI_ENABLED=false` keep the desk operational without AI. Keys stay on the server. The models are `gemini-3.5-flash-lite` and `gemini-embedding-2` (768 dimensions).
 
 - Open a published article as staff and select **Approve for AI search**. Approval queues the reviewed text for embedding. Failed jobs can be retried. Editing or archiving the article removes the index and affected chat answers.
 - Administrators can enter a separate anonymized issue and fix on resolved or closed tickets. Only staff can retrieve those summaries. Reopening removes approval.
 - Use **AI assistant** for cited troubleshooting, semantic search or read-only ticket lookup. Up to six sourced exchanges per user are available for 24 hours. Clear chat to forget them. Ticket lookup returns database facts directly.
 - Use **Suggest routing** on a new ticket or **Analyze ticket** on a saved ticket. Review suggestions before applying them. The service checks common sensitive patterns, but cannot establish whether free text is fictional. Never submit real incidents or secrets.
+
+## Try the local demo
+
+A fresh demo contains 16 Northstar Labs tickets across four workflow states and three published articles. Sign in as the engineer and approve **Reconnect to the company VPN** for AI search. Once indexed, sign in as the employee and ask **How do I reconnect to the company VPN?** Expand the citation to check the instructions. Switch to **Ticket lookup** and try **List my tickets**. The local demo password is the one you configured. Existing installations keep their original data.
 
 ## Verify
 
@@ -43,6 +53,8 @@ npx.cmd playwright test e2e --workers=1 --output=../.work/results
 ```
 
 Provider tests are opt-in. For a live run, export a free-tier `GEMINI_API_KEY` securely and set `RESOLVE_LIVE=true` before running the commands above. The live retrieval test uses the separate test database, requires an empty AI index and rolls back its fixtures. Live checks consume quota. Standard tests use no external provider.
+
+The live cases check routing for a wireless outage and a cracked display, retrieval ranking for VPN and printer questions, and a cited gateway answer. Automated negative cases cover irrelevant sources, fabricated quotes, expired access and cross-user lookups.
 
 ## Access and policies
 
