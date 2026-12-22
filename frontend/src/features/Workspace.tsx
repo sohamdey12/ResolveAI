@@ -10,7 +10,7 @@ import {
   formData,
   type Article,
   type Person,
-} from "./api";
+} from "../lib/api";
 import {
   Badge,
   Button,
@@ -22,7 +22,7 @@ import {
   Options,
   PageTitle,
   Pager,
-} from "./ui";
+} from "../components/shared";
 
 export function Knowledge({
   staff,

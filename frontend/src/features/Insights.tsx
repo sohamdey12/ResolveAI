@@ -16,8 +16,8 @@ import {
   Ticket,
   TimerReset,
 } from "lucide-react";
-import { label, percent, useData, type Person, type Dashboard } from "./api";
-import { Button, PageTitle, Empty, Loading, ErrorBox } from "./ui";
+import { label, percent, useData, type Person, type Dashboard } from "../lib/api";
+import { Button, PageTitle, Empty, Loading, ErrorBox } from "../components/shared";
 import { TicketList } from "./Tickets";
 
 type Breakdown = {

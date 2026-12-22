@@ -7,10 +7,10 @@ RUN npm test && npm run build
 
 FROM eclipse-temurin:21-jdk-jammy@sha256:22f88be5b263ffcbe2e2d70eeea13478a6010736146194f0bfb7f68d91d5bbf1 AS build
 WORKDIR /app
-COPY .mvn .mvn
-COPY mvnw pom.xml ./
+COPY backend/.mvn .mvn
+COPY backend/mvnw backend/pom.xml ./
 RUN chmod +x mvnw && ./mvnw -B -ntp dependency:go-offline
-COPY src src
+COPY backend/src src
 COPY --from=ui /ui/dist src/main/resources/static
 RUN ./mvnw -B -ntp verify
 

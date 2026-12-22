@@ -1,8 +1,8 @@
 import { useState, type ReactNode } from "react";
 import { Dialog } from "radix-ui";
 import { Inbox, X, AlertCircle } from "lucide-react";
-import { Button } from "./components/ui/button";
-import { label } from "./api";
+import { Button } from "./ui/button";
+import { label } from "../lib/api";
 export { Button };
 export function Loading() {
   return (

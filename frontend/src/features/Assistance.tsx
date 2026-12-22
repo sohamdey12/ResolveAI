@@ -21,7 +21,7 @@ import {
   type Article,
   type categories,
   type priorities,
-} from "./api";
+} from "../lib/api";
 import {
   Badge,
   Button,
@@ -31,7 +31,7 @@ import {
   Loading,
   Modal,
   PageTitle,
-} from "./ui";
+} from "../components/shared";
 
 type Hit = {
   chunkId: number;

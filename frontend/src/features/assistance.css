@@ -1,4 +1,4 @@
-@reference "./styles.css";
+@reference "../styles.css";
 @layer components {
   .ai-note {
     @apply bg-violet-50 border border-violet-100 rounded-xl p-4 text-sm leading-relaxed text-[#473b75] wrap-anywhere;

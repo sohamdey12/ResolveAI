@@ -20,36 +20,36 @@ import {
   LockKeyhole,
   X,
 } from "lucide-react";
-import { api, cache, useData, go, label, initials, type Person } from "./api";
-import { Button, Loading, ErrorBox } from "./ui";
+import { api, cache, useData, go, label, initials, type Person } from "./lib/api";
+import { Button, Loading, ErrorBox } from "./components/shared";
 import "./styles.css";
-const Insights = lazy(() => import("./Insights"));
+const Insights = lazy(() => import("./features/Insights"));
 const Assistant = lazy(() =>
-  import("./Assistance").then((m) => ({ default: m.Assistant })),
+  import("./features/Assistance").then((m) => ({ default: m.Assistant })),
 );
 const TicketList = lazy(() =>
-  import("./Tickets").then((m) => ({ default: m.TicketList })),
+  import("./features/Tickets").then((m) => ({ default: m.TicketList })),
 );
 const NewTicket = lazy(() =>
-  import("./Tickets").then((m) => ({ default: m.NewTicket })),
+  import("./features/Tickets").then((m) => ({ default: m.NewTicket })),
 );
 const TicketDetail = lazy(() =>
-  import("./Tickets").then((m) => ({ default: m.TicketDetail })),
+  import("./features/Tickets").then((m) => ({ default: m.TicketDetail })),
 );
 const Knowledge = lazy(() =>
-  import("./Workspace").then((m) => ({ default: m.Knowledge })),
+  import("./features/Workspace").then((m) => ({ default: m.Knowledge })),
 );
 const People = lazy(() =>
-  import("./Workspace").then((m) => ({ default: m.People })),
+  import("./features/Workspace").then((m) => ({ default: m.People })),
 );
 const Policies = lazy(() =>
-  import("./Workspace").then((m) => ({ default: m.Policies })),
+  import("./features/Workspace").then((m) => ({ default: m.Policies })),
 );
 const Profile = lazy(() =>
-  import("./Workspace").then((m) => ({ default: m.Profile })),
+  import("./features/Workspace").then((m) => ({ default: m.Profile })),
 );
 const HistoryPage = lazy(() =>
-  import("./Workspace").then((m) => ({ default: m.HistoryPage })),
+  import("./features/Workspace").then((m) => ({ default: m.HistoryPage })),
 );
 function Brand() {
   return (

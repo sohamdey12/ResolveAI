@@ -1,10 +1,20 @@
 # ResolveAI
 
-A same-origin IT service desk built with Java 21, Spring Boot 4.2.1, Spring AI 2.1.1, PostgreSQL/pgvector and React. [Open ResolveAI](https://resolveai-desk-soham.onrender.com/).
+ResolveAI helps IT teams track support requests, meet SLA deadlines and reuse verified fixes. [Open the live service desk](https://resolveai-desk-soham.onrender.com/).
 
-Employees submit requests and track deadlines. Engineers investigate, assign and resolve incidents. Administrators manage policies and audit the work. Gemini suggests routing and troubleshooting steps. People decide which changes to apply.
+Employees submit tickets and follow their progress. Engineers triage incidents and publish troubleshooting guides. Administrators manage access, set SLA policies and audit changes. Gemini suggests routing and drafts answers with citations from approved sources. People decide which changes to apply.
 
-![Employee dashboard with fictional Northstar Labs tickets](docs/dashboard.png)
+![Employee dashboard with fictional Northstar Labs tickets](docs/screenshots/dashboard.png)
+
+## Project layout
+
+| Directory | Contents |
+| --- | --- |
+| [backend](backend/) | Java 21, Spring Boot, Spring AI, PostgreSQL migrations, tests and Maven wrapper |
+| [frontend](frontend/) | React and TypeScript features, shared components, API client and browser tests |
+| [docs/screenshots](docs/screenshots/) | Dashboard and assistant screenshots using fictional data |
+
+Run Docker Compose from the repository root. The Dockerfile packages the compiled frontend and Spring Boot API in one image. Render uses `render.yaml` for the service configuration.
 
 ## Run locally
 
@@ -12,11 +22,11 @@ Employees submit requests and track deadlines. Engineers investigate, assign and
 2. Optionally set a separate `DEMO_PASSWORD` (12–72 ASCII characters) **for local use only**. This seeds fictional tickets, articles and accounts once. Employee and engineer logins are `employee@resolve.example`, `engineer@resolve.example` and `support@resolve.example`.
 3. Run `docker compose up -d --build`. Open [the desk](http://localhost:18087) or [readiness](http://localhost:18087/ready). Stop with `docker compose down`. The named volume retains records. Restarting never resets passwords.
 
-For UI development run `npm ci` and `npm run dev` under `frontend` with Compose running. For Java development start just `docker compose up -d db`, set `DB_PASSWORD` to the local PostgreSQL password, export the administrator settings and set `COOKIE_SECURE=false` for loopback HTTP only. Run `./mvnw spring-boot:run`. The production image embeds the compiled UI.
+For UI development run `npm ci` and `npm run dev` under `frontend` with Compose running. For Java development start just `docker compose up -d db`, set `DB_PASSWORD` to the local PostgreSQL password, export the administrator settings and set `COOKIE_SECURE=false` for loopback HTTP only. Run `./mvnw spring-boot:run` from `backend`.
 
 ## Optional Gemini features
 
-![Troubleshooting, ticket lookup and semantic search](docs/assistant.png)
+![Troubleshooting, ticket lookup and semantic search](docs/screenshots/assistant.png)
 
 Use only fictional demo information. Set `GEMINI_API_KEY` in the ignored local file or in the Render service environment and set `AI_ENABLED=true`. Use an unbilled project eligible for [Google’s free tier](https://ai.google.dev/gemini-api/docs/pricing). Missing keys and `AI_ENABLED=false` keep the desk operational without AI. Keys stay on the server. The models are `gemini-3.5-flash-lite` and `gemini-embedding-2` (768 dimensions).
 
@@ -42,7 +52,9 @@ Get-Content .env | ForEach-Object {
     }
 }
 $env:RESOLVE_INTEGRATION='true'
+Push-Location backend
 .\mvnw.cmd verify
+Pop-Location
 docker compose --profile test stop test-db
 Set-Location frontend
 npm.cmd ci

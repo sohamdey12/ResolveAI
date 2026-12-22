@@ -24,7 +24,7 @@ import {
   type Ticket,
   type Results,
   type Person,
-} from "./api";
+} from "../lib/api";
 import {
   Button,
   ErrorBox,
@@ -35,7 +35,7 @@ import {
   Pager,
   Empty,
   Modal,
-} from "./ui";
+} from "../components/shared";
 
 export function TicketList({
   staff,
