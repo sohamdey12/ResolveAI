@@ -1,4 +1,6 @@
-# ResolveAI
+# ResolveAI — AI-Powered Helpdesk & Ticket Management System
+
+ResolveAI is a modern, AI-powered customer support and helpdesk management platform designed to simplify ticket management, improve support team productivity, and accelerate issue resolution using Generative AI. Built with Java, Spring Boot, React, Tailwind CSS, and PostgreSQL, ResolveAI combines traditional enterprise helpdesk workflows with intelligent AI-assisted capabilities. The application follows a modular monolith architecture, emphasizing security, maintainability, and reliable backend engineering.
 
 ResolveAI helps IT teams track support requests, meet SLA deadlines and reuse verified fixes. [Open the live service desk](https://resolveai-desk-soham.onrender.com/).
 
