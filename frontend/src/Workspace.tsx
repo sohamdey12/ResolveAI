@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { ReviewSource } from "./Assistance";
 import { BookOpen, Plus, ArrowRight } from "lucide-react";
 import {
   categories,
@@ -23,13 +24,23 @@ import {
   Pager,
 } from "./ui";
 
-export function Knowledge({ staff }: { staff: boolean }) {
+export function Knowledge({
+  staff,
+  articleId,
+}: {
+  staff: boolean;
+  articleId?: number;
+}) {
   const [q, search] = useState(""),
     [state, filter] = useState(""),
     [current, select] = useState<Article>(),
     [editing, edit] = useState(false);
   const { data, error } = useData<Article[]>("/articles");
+  useEffect(() => {
+    if (articleId && data) select(data.find((a) => a.id === articleId));
+  }, [articleId, data]);
   const close = () => {
+    if (articleId) location.hash = "knowledge";
     select(undefined);
     edit(false);
   };
@@ -60,6 +71,9 @@ export function Knowledge({ staff }: { staff: boolean }) {
           </Button>
         )}
       </PageTitle>
+      <a href="#assistant/search" className="link mb-4">
+        Search by meaning with AI
+      </a>
       <div className="flex gap-3 mb-5">
         <input
           type="search"
@@ -169,6 +183,9 @@ export function Knowledge({ staff }: { staff: boolean }) {
               {current.author} · {date(current.updatedAt)}
             </p>
             <p className="prose-text">{current.body}</p>
+            {staff && current.state === "PUBLISHED" && (
+              <ReviewSource article={current} />
+            )}
             {staff && (
               <Button className="mt-6" onClick={() => edit(true)}>
                 Edit article

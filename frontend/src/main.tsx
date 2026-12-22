@@ -14,6 +14,7 @@ import {
   Menu,
   Plus,
   Headphones,
+  Sparkles,
   Activity,
   ChevronRight,
   LockKeyhole,
@@ -21,10 +22,35 @@ import {
 } from "lucide-react";
 import { api, cache, useData, go, label, initials, type Person } from "./api";
 import { Button, Loading, ErrorBox } from "./ui";
-import { TicketList, NewTicket, TicketDetail } from "./Tickets";
-import { Knowledge, People, Policies, Profile, HistoryPage } from "./Workspace";
 import "./styles.css";
 const Insights = lazy(() => import("./Insights"));
+const Assistant = lazy(() =>
+  import("./Assistance").then((m) => ({ default: m.Assistant })),
+);
+const TicketList = lazy(() =>
+  import("./Tickets").then((m) => ({ default: m.TicketList })),
+);
+const NewTicket = lazy(() =>
+  import("./Tickets").then((m) => ({ default: m.NewTicket })),
+);
+const TicketDetail = lazy(() =>
+  import("./Tickets").then((m) => ({ default: m.TicketDetail })),
+);
+const Knowledge = lazy(() =>
+  import("./Workspace").then((m) => ({ default: m.Knowledge })),
+);
+const People = lazy(() =>
+  import("./Workspace").then((m) => ({ default: m.People })),
+);
+const Policies = lazy(() =>
+  import("./Workspace").then((m) => ({ default: m.Policies })),
+);
+const Profile = lazy(() =>
+  import("./Workspace").then((m) => ({ default: m.Profile })),
+);
+const HistoryPage = lazy(() =>
+  import("./Workspace").then((m) => ({ default: m.HistoryPage })),
+);
 function Brand() {
   return (
     <div className="brand">
@@ -154,6 +180,7 @@ function Shell({ user }: { user: Person }) {
     ["dashboard", "Dashboard", LayoutDashboard, true],
     ["tickets", staff ? "Tickets" : "My tickets", Ticket, true],
     ["knowledge", "Knowledge base", BookOpen, true],
+    ["assistant", "AI assistant", Sparkles, true],
     ["reports", "Reports", ChartColumn, staff],
     ["users", "Users", Users, admin],
     ["sla", "SLA policies", Timer, staff],
@@ -258,8 +285,10 @@ function Shell({ user }: { user: Person }) {
             ) : (
               <TicketList staff={staff} />
             )
+          ) : active[0] === "assistant" ? (
+            <Assistant initial={id === "search" ? "search" : "ask"} />
           ) : active[0] === "knowledge" ? (
-            <Knowledge staff={staff} />
+            <Knowledge staff={staff} articleId={Number(id)} />
           ) : active[0] === "users" ? (
             <People user={user} />
           ) : active[0] === "sla" ? (

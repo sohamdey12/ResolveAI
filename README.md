@@ -1,14 +1,23 @@
 # ResolveAI
 
-A same-origin IT service desk built with Java 21, Spring Boot 4.2.1, PostgreSQL/pgvector and React. The Day 1 build has no AI runtime or provider dependency. The Spring AI 2.1.1 BOM reserves compatible versions for Day 2.
+A same-origin IT service desk built with Java 21, Spring Boot 4.2.1, Spring AI 2.1.1, PostgreSQL/pgvector and React. [Open ResolveAI](https://resolveai-desk-soham.onrender.com/).
 
 ## Run locally
 
-1. Install Docker Desktop. Copy `.env.example` to `.env`. Set a random alphanumeric database password, an administrator email and a unique administrator password (12–72 ASCII characters). Leave the Gemini field blank.
+1. Install Docker Desktop. Copy `.env.example` to `.env`. Set a random alphanumeric database password, an administrator email and a unique administrator password (12–72 ASCII characters).
 2. Optionally set a separate `DEMO_PASSWORD` (12–72 ASCII characters) **for local use only**. This seeds fictional tickets, articles and accounts once. Employee and engineer logins are `employee@resolve.example`, `engineer@resolve.example` and `support@resolve.example`.
 3. Run `docker compose up -d --build`. Open [the desk](http://localhost:18087) or [readiness](http://localhost:18087/ready). Stop with `docker compose down`. The named volume retains records. Restarting never resets passwords.
 
 For UI development run `npm ci` and `npm run dev` under `frontend` with Compose running. For Java development start just `docker compose up -d db`, set `DB_PASSWORD` to the local PostgreSQL password, export the administrator settings and set `COOKIE_SECURE=false` for loopback HTTP only. Run `./mvnw spring-boot:run`. The production image embeds the compiled UI.
+
+## Optional Gemini features
+
+Use only fictional demo information. Set `GEMINI_API_KEY` in the ignored local file or in the Render service environment and set `AI_ENABLED=true`. Use an unbilled project eligible for [Google’s free tier](https://ai.google.dev/gemini-api/docs/pricing). Missing keys and `AI_ENABLED=false` keep the desk operational without AI. Keys stay on the server. The models are `gemini-3.5-flash-lite` and `gemini-embedding-2` (768 dimensions).
+
+- Open a published article as staff and select **Approve for AI search**. Approval queues the reviewed text for embedding. Failed jobs can be retried. Editing or archiving the article removes the index and affected chat answers.
+- Administrators can enter a separate anonymized issue and fix on resolved or closed tickets. Only staff can retrieve those summaries. Reopening removes approval.
+- Use **AI assistant** for cited troubleshooting, semantic search or read-only ticket lookup. Up to six sourced exchanges per user are available for 24 hours. Clear chat to forget them. Ticket lookup returns database facts directly.
+- Use **Suggest routing** on a new ticket or **Analyze ticket** on a saved ticket. Review suggestions before applying them. The service checks common sensitive patterns, but cannot establish whether free text is fictional. Never submit real incidents or secrets.
 
 ## Verify
 
@@ -32,6 +41,8 @@ npm.cmd run build
 $env:BROWSER_CHANNEL='msedge'
 npx.cmd playwright test e2e --workers=1 --output=../.work/results
 ```
+
+Provider tests are opt-in. For a live run, export a free-tier `GEMINI_API_KEY` securely and set `RESOLVE_LIVE=true` before running the commands above. The live retrieval test uses the separate test database, requires an empty AI index and rolls back its fixtures. Live checks consume quota. Standard tests use no external provider.
 
 ## Access and policies
 

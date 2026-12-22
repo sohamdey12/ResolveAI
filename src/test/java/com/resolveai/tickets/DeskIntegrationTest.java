@@ -19,11 +19,14 @@ import tools.jackson.databind.json.JsonMapper;
     webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT,
     properties = {
       "spring.datasource.url=jdbc:postgresql://localhost:55438/resolveai_test",
-          "spring.datasource.username=resolveai",
+      "spring.datasource.username=resolveai",
       "spring.datasource.password=${POSTGRES_PASSWORD}",
-          "server.servlet.session.cookie.secure=false",
-      "resolve.admin-email=admin@test.example", "resolve.admin-password=${POSTGRES_PASSWORD}",
-      "resolve.demo-password=${POSTGRES_PASSWORD}", "resolve.escalation-delay=3600000"
+      "server.servlet.session.cookie.secure=false",
+      "resolve.admin-email=admin@test.example",
+      "resolve.admin-password=${POSTGRES_PASSWORD}",
+      "resolve.demo-password=${POSTGRES_PASSWORD}",
+      "resolve.escalation-delay=3600000",
+      "resolve.ai-enabled=false"
     })
 class DeskIntegrationTest {
   @LocalServerPort int port;
@@ -93,7 +96,17 @@ class DeskIntegrationTest {
   void sessionCsrfAndScopes() throws Exception {
     Client anonymous = new Client();
     anonymous.send("GET", "me", null, 401);
+    anonymous.send("GET", "ai/history", null, 401);
     Client employee = anonymous.login("employee@resolve.example");
+    assertFalse(employee.get("ai/status").get("enabled").asBoolean());
+    employee.send("POST", "ai/ask", Map.of("question", "VPN", "demo", true), 503);
+    employee.send(
+        "POST",
+        "ai/classify",
+        Map.of("title", "Wi-Fi", "description", "Offline", "demo", false),
+        400);
+    employee.send("GET", "ai/sources", null, 403);
+    employee.send("POST", "ai/lookup", null, 403);
     employee.send("POST", "tickets", null, 403);
     employee.send("GET", "users", null, 403);
     employee.send("GET", "reports/export", null, 403);

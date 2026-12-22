@@ -1,0 +1,57 @@
+@reference "./styles.css";
+@layer components {
+  .ai-note {
+    @apply bg-violet-50 border border-violet-100 rounded-xl p-4 text-sm leading-relaxed text-[#473b75] wrap-anywhere;
+  }
+  .ai-tabs {
+    @apply flex flex-wrap gap-1.5 p-1.5 rounded-xl bg-[#f5f4fa];
+  }
+  .ai-tabs button {
+    @apply flex items-center justify-center gap-2 flex-1 px-3 py-2.5 font-semibold rounded-lg text-slate-600 text-[13px] whitespace-nowrap;
+  }
+  .ai-tabs button[aria-pressed="true"] {
+    @apply text-primary bg-white shadow-sm;
+  }
+  .ai-welcome {
+    @apply flex flex-col justify-center items-center text-center gap-4 min-h-56 sm:min-h-72;
+  }
+  .ai-example {
+    @apply flex gap-2 items-center text-primary px-3 py-2 text-[13px] border border-violet-200 rounded-lg hover:bg-violet-50;
+  }
+  .ai-logo {
+    @apply grid place-items-center text-primary rounded-2xl bg-violet-100 size-14;
+  }
+  .ai-question {
+    @apply ml-auto max-w-[88%] w-fit text-white bg-primary rounded-[18px] rounded-br-sm px-4 py-3 mb-5 wrap-anywhere;
+  }
+  .ai-turn {
+    @apply border-b pb-5;
+  }
+  .ai-evidence {
+    @apply mt-2 bg-[#f9f8fc] rounded-xl p-3 text-[13px] wrap-anywhere;
+  }
+  .ai-evidence summary {
+    @apply flex gap-2 items-center font-semibold text-primary cursor-pointer;
+  }
+  .ai-evidence[open] summary svg:last-child {
+    transform: rotate(90deg);
+  }
+  .ai-fact {
+    @apply flex flex-wrap gap-3 p-4 items-center border rounded-xl hover:border-violet-300;
+  }
+  .ai-check {
+    @apply flex gap-2 items-center text-xs font-medium text-slate-600;
+  }
+  .ai-check input {
+    @apply size-4 shrink-0 accent-violet-700;
+  }
+  .work-nav-inner {
+    @apply lg:gap-0;
+  }
+  @media (min-width: 1024px) and (max-width: 1250px) {
+    .work-nav a,
+    .signout-action {
+      @apply px-2 text-xs gap-1;
+    }
+  }
+}

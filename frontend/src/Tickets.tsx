@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Classify, TicketPanel } from "./Assistance";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
@@ -207,6 +208,8 @@ const createSchema = z.object({
 export function NewTicket() {
   const {
     register,
+    watch,
+    setValue,
     handleSubmit,
     formState: { errors },
   } = useForm({
@@ -214,6 +217,7 @@ export function NewTicket() {
     defaultValues: { category: "SOFTWARE", priority: "MEDIUM" },
   });
   const save = useSave<Ticket>((t) => go("tickets/" + t.id));
+  const [title, description] = watch(["title", "description"]);
   return (
     <div className="max-w-3xl mx-auto">
       <PageTitle
@@ -259,6 +263,15 @@ export function NewTicket() {
           />
           {errors.description?.message}
         </label>
+        <Classify
+          key={JSON.stringify([title, description])}
+          title={title}
+          description={description}
+          apply={(c) => {
+            setValue("category", c.category, { shouldDirty: true });
+            setValue("priority", c.priority, { shouldDirty: true });
+          }}
+        />
         <ErrorBox error={save.error} />
         <div className="flex gap-3 justify-end">
           <Button variant="outline" type="button" onClick={() => go("tickets")}>
@@ -284,6 +297,7 @@ export function TicketDetail({ id, user }: { id: string; user: Person }) {
   const path = "/tickets/" + encodeURIComponent(id);
   const { data, error } = useData<Detail>(path);
   const [action, setAction] = useState(""),
+    [draft, setDraft] = useState(""),
     [comment, setComment] = useState("");
   const save = useSave(() => {
     setAction("");
@@ -323,6 +337,7 @@ export function TicketDetail({ id, user }: { id: string; user: Person }) {
               variant={a.startsWith("Reopen") ? "outline" : "default"}
               onClick={() => {
                 save.reset();
+                setDraft("");
                 setAction(a);
               }}
             >
@@ -341,6 +356,20 @@ export function TicketDetail({ id, user }: { id: string; user: Person }) {
             </div>
             <p className="prose-text">{t.description}</p>
           </section>
+          <TicketPanel
+            key={t.version}
+            ticket={t}
+            admin={admin}
+            draft={
+              manage && t.status === "IN_PROGRESS"
+                ? (text) => {
+                    setDraft(text);
+                    save.reset();
+                    setAction("Resolve ticket");
+                  }
+                : undefined
+            }
+          />
           <section className="panel p-6">
             <h2 className="mb-5">Activity</h2>
             {!closed && (
@@ -506,7 +535,19 @@ export function TicketDetail({ id, user }: { id: string; user: Person }) {
             {action.startsWith("Re") ? (
               <label>
                 {resolved ? "Reason for reopening" : "Resolution summary"}
-                <textarea required name="note" maxLength={4000} rows={5} />
+                <textarea
+                  required
+                  name="note"
+                  maxLength={4000}
+                  rows={5}
+                  defaultValue={draft}
+                />
+                {draft && (
+                  <span>
+                    Confirm only after verifying the fix and editing this draft
+                    to describe what was done.
+                  </span>
+                )}
               </label>
             ) : (
               <p>
